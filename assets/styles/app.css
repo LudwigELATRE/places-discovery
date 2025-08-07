@@ -1,0 +1,12 @@
+/* === IMPORTS DES STYLES === */
+@import './base/reset.css';
+@import './base/variables.css';
+@import './components/navbar.css';
+@import './components/hero.css';
+@import './components/forms.css';
+@import './components/buttons.css';
+@import './components/messages.css';
+@import './pages/login.css';
+@import './pages/places.css';
+@import './pages/add-place.css';
+@import './pages/place-detail.css';
