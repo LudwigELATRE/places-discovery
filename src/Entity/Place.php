@@ -15,19 +15,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: PlaceRepository::class)]
-#[ApiResource(
-    operations: [
-        new GetCollection(),
-        new Post(),
-        new Get(),
-        new Put(),
-        new Patch(),
-        new Delete()
-    ],
-    formats: ['json'],  // ← Force uniquement JSON
-    normalizationContext: ['groups' => ['place:read']],
-    denormalizationContext: ['groups' => ['place:write']]
-)]
 class Place
 {
     #[ORM\Id]
@@ -83,6 +70,11 @@ class Place
     #[ORM\Column]
     #[Groups(['place:read'])]
     private ?\DateTimeImmutable $updatedAt = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'places')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['place:read'])]
+    private ?User $user = null;
 
     public function __construct()
     {
@@ -245,6 +237,19 @@ class Place
     public function setUpdatedAt(\DateTimeImmutable $updatedAt): static
     {
         $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
+        $this->updatedAt = new \DateTimeImmutable();
 
         return $this;
     }

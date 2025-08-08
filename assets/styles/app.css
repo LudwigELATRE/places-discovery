@@ -6,7 +6,26 @@
 @import './components/forms.css';
 @import './components/buttons.css';
 @import './components/messages.css';
+@import './pages/home.css';
 @import './pages/login.css';
 @import './pages/places.css';
 @import './pages/add-place.css';
 @import './pages/place-detail.css';
+@import './pages/auth.css';
+@import './pages/about.css';
+@import './pages/places-list.css';
+@import './pages/profile.css';
+
+/* Loading */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.loading-spinner {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    font-weight: 500;
+}

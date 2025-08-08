@@ -1,0 +1,220 @@
+/* === PAGE PLACES LIST === */
+
+/* Styles pour Home.jsx - en-tête des places */
+.places-section .places-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.places-section .places-header h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.places-section .places-header .view-all-link {
+    white-space: nowrap;
+}
+.places-list {
+    min-height: calc(100vh - var(--navbar-height));
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.places-list .places-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.places-list .places-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+}
+
+.places-list .places-header p {
+    font-size: 1.2rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--color-background);
+    color: var(--color-primary);
+    text-decoration: none;
+    border-radius: 8px;
+    border: 2px solid var(--color-primary);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.view-all-link:hover {
+    background: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+/* Filtres */
+.places-filters {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    border: 1px solid var(--color-border);
+}
+
+.places-filters h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+}
+
+/* Information de pagination */
+.pagination-info {
+    background: var(--color-background);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--color-primary);
+}
+
+.pagination-info p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding: 2rem 0;
+}
+
+.pagination-btn {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-border);
+    background: white;
+    color: var(--color-text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 44px;
+    text-align: center;
+}
+
+.pagination-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    cursor: default;
+}
+
+.pagination-btn.active:hover {
+    transform: none;
+}
+
+.pagination-ellipsis {
+    padding: 0.75rem 0.5rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .places-list {
+        padding: 1rem;
+    }
+    
+    .places-list .places-header h1 {
+        font-size: 2rem;
+    }
+    
+    .places-list .places-header p {
+        font-size: 1rem;
+    }
+    
+    .places-filters {
+        padding: 1.5rem;
+    }
+    
+    .filter-tabs {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .filter-tab {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+    
+    .pagination-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+        min-width: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .places-list .places-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .pagination-info {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .pagination-btn {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        min-width: 36px;
+    }
+}

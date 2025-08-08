@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import {useAuth} from "./AuthContext";
 
 const PlaceDetail = () => {
     const { id } = useParams();
@@ -7,6 +8,29 @@ const PlaceDetail = () => {
     const [place, setPlace] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const { isAuthenticated } = useAuth();
+    const [isFavorite, setIsFavorite] = useState(false);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
+    useEffect(() => {
+        if (isAuthenticated && place && place.id) {
+            checkFavoriteStatus();
+        }
+    }, [isAuthenticated, place]);
+
+    const checkFavoriteStatus = async () => {
+        try {
+            const response = await fetch(`/api/places/${place.id}/is-favorite`, {
+                credentials: 'include',
+            });
+            if (response.ok) {
+                const data = await response.json();
+                setIsFavorite(data.isFavorite);
+            }
+        } catch (error) {
+            console.error('Error checking favorite status:', error);
+        }
+    };
 
     const fetchPlace = async () => {
         try {
@@ -109,6 +133,30 @@ const PlaceDetail = () => {
         return images[category] || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=600&fit=crop';
     };
 
+    const handleFavoriteClick = async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (!isAuthenticated || favoriteLoading) return;
+        
+        setFavoriteLoading(true);
+        try {
+            const response = await fetch(`/api/places/${place.id}/favorite`, {
+                method: 'POST',
+                credentials: 'include',
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                setIsFavorite(data.isFavorite);
+            }
+        } catch (error) {
+            console.error('Error toggling favorite:', error);
+        } finally {
+            setFavoriteLoading(false);
+        }
+    };
+
     const openGoogleMaps = () => {
         if (place.latitude && place.longitude) {
             const url = `https://www.google.com/maps?q=${place.latitude},${place.longitude}`;
@@ -161,7 +209,7 @@ const PlaceDetail = () => {
                     ← Retour
                 </button>
                 <div className="breadcrumb">
-                    <Link to="/app">Accueil</Link> 
+                    <Link to="/app">Accueil</Link>
                     <span> / </span>
                     <span>{place.name}</span>
                 </div>
@@ -184,6 +232,16 @@ const PlaceDetail = () => {
                         <div className="place-rating-badge-large">
                             {getStarsDisplay(place.rating)}
                         </div>
+                    )}
+                    {isAuthenticated && (
+                        <button
+                            className={`favorite-button-detail ${isFavorite ? 'favorited' : ''} ${favoriteLoading ? 'loading' : ''}`}
+                            onClick={handleFavoriteClick}
+                            disabled={favoriteLoading}
+                            title={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+                        >
+                            {favoriteLoading ? '⏳' : (isFavorite ? '❤️' : '🤍')}
+                        </button>
                     )}
                 </div>
             </div>
@@ -227,7 +285,7 @@ const PlaceDetail = () => {
                 <div className="place-detail-sidebar">
                     <div className="place-info-card">
                         <h3>ℹ️ Informations</h3>
-                        
+
                         <div className="info-item">
                             <span className="info-label">Catégorie</span>
                             <span className="info-value">
@@ -273,7 +331,7 @@ const PlaceDetail = () => {
                         <button onClick={openGoogleMaps} className="action-button maps">
                             🗺️ Voir sur la carte
                         </button>
-                        <button 
+                        <button
                             onClick={() => {
                                 const text = `Découvrez ${place.name} à ${place.city}, ${place.country} ! ${place.description}`;
                                 if (navigator.share) {
@@ -292,19 +350,6 @@ const PlaceDetail = () => {
                             📤 Partager ce lieu
                         </button>
                     </div>
-                </div>
-            </div>
-
-            {/* Navigation vers autres lieux */}
-            <div className="place-suggestions">
-                <h2>🌟 Découvrir d'autres lieux</h2>
-                <div className="suggestions-actions">
-                    <Link to="/app" className="btn-primary">
-                        🏠 Retour à l'accueil
-                    </Link>
-                    <Link to="/app/add-place" className="btn-secondary">
-                        ✨ Ajouter un lieu
-                    </Link>
                 </div>
             </div>
         </div>
